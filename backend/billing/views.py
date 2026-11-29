@@ -7,10 +7,18 @@ from django.contrib import messages
 from django.contrib.messages.views import SuccessMessageMixin
 from .forms import ClienteForm, FacturaForm, CobroForm
 from django.urls import reverse_lazy
+# UD5.3 - Protección de vistas mediante login_required.
+from django.contrib.auth.decorators import login_required
+from django.utils.decorators import method_decorator
 
 # UD3.8.b - Listado de clientes con paginación
 
 class ClienteListView(ListView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = Cliente
     template_name = 'billing/cliente_list.html'
     paginate_by = 5
@@ -29,11 +37,21 @@ class ClienteListView(ListView):
 
 
 class ClienteDetailView(DetailView):
+     # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = Cliente
     template_name = 'billing/cliente_detail.html'
 
 
 class FacturaListView(ListView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = Factura
     template_name = 'billing/factura_list.html'
     paginate_by = 5
@@ -52,11 +70,21 @@ class FacturaListView(ListView):
 
 
 class FacturaDetailView(DetailView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = Factura
     template_name = 'billing/factura_detail.html'
 
 
 class CobroListView(ListView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = Cobro
     template_name = 'billing/cobro_list.html'
     paginate_by = 5
@@ -75,6 +103,10 @@ class CobroListView(ListView):
 
 
 class CobroDetailView(DetailView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
     model = Cobro
     template_name = 'billing/cobro_detail.html'
 

@@ -19,6 +19,9 @@
                     <form method="post">
                         {% csrf_token %}
 
+                        <!-- UD5.3 - Campo oculto para conservar la URL de destino -->
+                        <input type="hidden" name="next" value="{{ next }}">
+
                         <div class="mb-3">
                             <label class="form-label">Usuario</label>
                             {{ form.username }}

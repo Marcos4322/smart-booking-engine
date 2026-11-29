@@ -38,6 +38,10 @@ Thumbs.db
 *.py[cod]
 __pycache__/
 db.sqlite3
+# Bases de datos y copias de seguridad
+*.sqlite3
+*.sqlite3-journal
+*.db
 media/
 **/staticfiles/
 
@@ -45,3 +49,14 @@ media/
 venv/
 env/
 ENV/
+
+
+
+# Terraform - práctica AWS
+terraform/
+scripts/aws-login.ps1
+
+# Credenciales AWS
+.aws/
+*.pem
+*.ppk

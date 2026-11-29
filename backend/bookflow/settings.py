@@ -161,3 +161,6 @@ MESSAGE_TAGS = {
 # UD5.2.b - Redirección después de iniciar sesión
 # Fuente: vídeo del profesor UD5.2.
 LOGIN_REDIRECT_URL = 'panel'
+
+# UD5.3 - URL a la que se redirige cuando el usuario no está autenticado.
+LOGIN_URL = 'login'

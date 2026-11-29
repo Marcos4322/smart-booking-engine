@@ -1,10 +1,15 @@
 
 from django.views.generic import CreateView, DeleteView, ListView, DetailView, UpdateView
+
 from django.contrib.messages.views import SuccessMessageMixin
+
+# UD5.3 - Protección de vistas mediante login_required.
+# Fuente: segundo vídeo del profesor UD5.3 (minutos 2:45-3:32 y 6:41).
+from django.contrib.auth.decorators import login_required
+from django.utils.decorators import method_decorator
 from common.mixins import CreateUpdateContextMixin, CoreValidationMixin
 from .forms import ProfesionalForm, ServicioForm, HorarioLaboralForm, ReservaForm, BloqueoAgendaForm
 from django.urls import reverse_lazy
-
 from .models import (
     Profesional,
     Servicio,
@@ -13,11 +18,16 @@ from .models import (
     BloqueoAgenda
 )
 
-
 # UD3.7a - Vistas del modelo Profesional
 # UD3.8.b - Listado con paginación
 
 class ProfesionalListView(ListView):
+
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = Profesional
     template_name = 'core/profesional_list.html'
     paginate_by = 5
@@ -36,6 +46,12 @@ class ProfesionalListView(ListView):
 
 
 class ProfesionalDetailView(DetailView):
+
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = Profesional
     template_name = 'core/profesional_detail.html'
 
@@ -43,12 +59,19 @@ class ProfesionalDetailView(DetailView):
 # UD3.7a - Vistas del modelo Servicio
 
 class ServicioListView(ListView):
+
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = Servicio
     template_name = 'core/servicio_list.html'
     paginate_by = 5
 
     # UD4.2i - Ordenación del listado de Servicios
     def get_queryset(self):
+
         queryset = super().get_queryset()
         ordering = self.request.GET.get('ordering', None)
 
@@ -61,6 +84,12 @@ class ServicioListView(ListView):
 
 
 class ServicioDetailView(DetailView):
+
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = Servicio
     template_name = 'core/servicio_detail.html'
 
@@ -68,12 +97,20 @@ class ServicioDetailView(DetailView):
 # UD3.7a - Vistas del modelo HorarioLaboral
 
 class HorarioLaboralListView(ListView):
+
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = HorarioLaboral
     template_name = 'core/horariolaboral_list.html'
     paginate_by = 5
 
     # UD4.2i - Ordenación del listado de HorarioLaboral
+
     def get_queryset(self):
+
         queryset = super().get_queryset()
         ordering = self.request.GET.get('ordering', None)
 
@@ -86,6 +123,11 @@ class HorarioLaboralListView(ListView):
 
 
 class HorarioLaboralDetailView(DetailView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = HorarioLaboral
     template_name = 'core/horariolaboral_detail.html'
 
@@ -93,6 +135,11 @@ class HorarioLaboralDetailView(DetailView):
 # UD3.7a - Vistas del modelo Reserva
 
 class ReservaListView(ListView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = Reserva
     template_name = 'core/reserva_list.html'
     paginate_by = 5
@@ -111,6 +158,11 @@ class ReservaListView(ListView):
 
 
 class ReservaDetailView(DetailView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = Reserva
     template_name = 'core/reserva_detail.html'
 
@@ -118,6 +170,12 @@ class ReservaDetailView(DetailView):
 # UD3.7a - Vistas del modelo BloqueoAgenda
 
 class BloqueoAgendaListView(ListView):
+
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = BloqueoAgenda
     template_name = 'core/bloqueoagenda_list.html'
     paginate_by = 5
@@ -136,6 +194,11 @@ class BloqueoAgendaListView(ListView):
 
 
 class BloqueoAgendaDetailView(DetailView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = BloqueoAgenda
     template_name = 'core/bloqueoagenda_detail.html'
 
@@ -145,6 +208,11 @@ class BloqueoAgendaDetailView(DetailView):
 # UD4.4a - Mensajes de éxito
 
 class ProfesionalCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = Profesional
     form_class = ProfesionalForm
     template_name = 'common/base_create_update.html'
@@ -163,6 +231,11 @@ class ProfesionalCreateView(SuccessMessageMixin, CreateUpdateContextMixin, Creat
 
 
 class ProfesionalUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = Profesional
     form_class = ProfesionalForm
     template_name = 'common/base_create_update.html'
@@ -183,6 +256,11 @@ class ProfesionalUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, Updat
 # UD4.2e - Variables de contexto para eliminar Profesional
 
 class ProfesionalDeleteView(DeleteView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = Profesional
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('profesional_list')
@@ -196,6 +274,11 @@ class ProfesionalDeleteView(DeleteView):
 # UD4.4a - Mensajes de éxito
 
 class ServicioCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = Servicio
     form_class = ServicioForm
     template_name = 'common/base_create_update.html'
@@ -214,6 +297,11 @@ class ServicioCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateVi
 
 
 class ServicioUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = Servicio
     form_class = ServicioForm
     template_name = 'common/base_create_update.html'
@@ -234,6 +322,11 @@ class ServicioUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateVi
 # UD4.2e - Variables de contexto para eliminar Servicio
 
 class ServicioDeleteView(DeleteView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = Servicio
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('servicio_list')
@@ -247,6 +340,11 @@ class ServicioDeleteView(DeleteView):
 # UD4.4a - Mensajes de éxito
 
 class HorarioLaboralCreateView(CoreValidationMixin, SuccessMessageMixin, CreateUpdateContextMixin, CreateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = HorarioLaboral
     form_class = HorarioLaboralForm
     template_name = 'common/base_create_update.html'
@@ -265,6 +363,11 @@ class HorarioLaboralCreateView(CoreValidationMixin, SuccessMessageMixin, CreateU
 
 
 class HorarioLaboralUpdateView(CoreValidationMixin, SuccessMessageMixin, CreateUpdateContextMixin, UpdateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = HorarioLaboral
     form_class = HorarioLaboralForm
     template_name = 'common/base_create_update.html'
@@ -285,6 +388,11 @@ class HorarioLaboralUpdateView(CoreValidationMixin, SuccessMessageMixin, CreateU
 # UD4.2e - Variables de contexto para eliminar HorarioLaboral
 
 class HorarioLaboralDeleteView(DeleteView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = HorarioLaboral
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('horariolaboral_list')
@@ -298,6 +406,10 @@ class HorarioLaboralDeleteView(DeleteView):
 # UD4.4a - Mensajes de éxito
 
 class ReservaCreateView(CoreValidationMixin, SuccessMessageMixin, CreateUpdateContextMixin, CreateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
     model = Reserva
     form_class = ReservaForm
     template_name = 'common/base_create_update.html'
@@ -316,6 +428,11 @@ class ReservaCreateView(CoreValidationMixin, SuccessMessageMixin, CreateUpdateCo
 
 
 class ReservaUpdateView(CoreValidationMixin, SuccessMessageMixin, CreateUpdateContextMixin, UpdateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = Reserva
     form_class = ReservaForm
     template_name = 'common/base_create_update.html'
@@ -336,6 +453,11 @@ class ReservaUpdateView(CoreValidationMixin, SuccessMessageMixin, CreateUpdateCo
 # UD4.2e - Variables de contexto para eliminar Reserva
 
 class ReservaDeleteView(DeleteView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = Reserva
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('reserva_list')
@@ -349,6 +471,11 @@ class ReservaDeleteView(DeleteView):
 # UD4.4a - Mensajes de éxito
 
 class BloqueoAgendaCreateView(CoreValidationMixin, SuccessMessageMixin, CreateUpdateContextMixin, CreateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = BloqueoAgenda
     form_class = BloqueoAgendaForm
     template_name = 'common/base_create_update.html'
@@ -367,6 +494,11 @@ class BloqueoAgendaCreateView(CoreValidationMixin, SuccessMessageMixin, CreateUp
 
 
 class BloqueoAgendaUpdateView(CoreValidationMixin, SuccessMessageMixin, CreateUpdateContextMixin, UpdateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = BloqueoAgenda
     form_class = BloqueoAgendaForm
     template_name = 'common/base_create_update.html'
@@ -387,6 +519,11 @@ class BloqueoAgendaUpdateView(CoreValidationMixin, SuccessMessageMixin, CreateUp
 # UD4.2e - Variables de contexto para eliminar BloqueoAgenda
 
 class BloqueoAgendaDeleteView(DeleteView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = BloqueoAgenda
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('bloqueoagenda_list')
