@@ -7,7 +7,7 @@
 
     <ul class="list-group mt-3">
         {% for servicio in object_list %}
-            <a href="{% url 'servicio_detail' pk=servicio.id %}"
+            <a href="{% url 'servicio_update' pk=servicio.id %}"
                class="list-group-item list-group-item-action">
                 {{ servicio }}
             </a>

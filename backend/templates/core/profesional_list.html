@@ -8,7 +8,7 @@
 
     <ul class="list-group mt-3">
         {% for profesional in object_list %}
-            <a href="{% url 'profesional_detail' pk=profesional.id %}"
+            <a href="{% url 'profesional_update' pk=profesional.id %}"
                class="list-group-item list-group-item-action">
                 {{ profesional }}
             </a>
