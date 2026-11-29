@@ -1,0 +1,53 @@
+{% extends "common/base.html" %}
+
+{% block content %}
+<!--
+UD5.2 - Autenticación mediante el sistema de login propio de Django.
+Esta implementación se conserva en las vistas y en el código de la
+aplicación para reflejar el trabajo realizado en la actividad UD5.2.
+
+UD5.4 - Autenticación mediante Django Allauth.
+Esta plantilla utiliza el formulario proporcionado por Allauth y
+adapta Bootstrap 5.2.
+
+Fuente UD5.4:
+https://docs.allauth.org/en/latest/account/templates.html
+-->
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-4">
+                        Iniciar sesión
+                    </h2>
+
+                    {% url 'account_login' as login_url %}
+                    <form method="post" action="{{ login_url }}">
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        {% if redirect_field_value %}
+                            <input type="hidden"
+                                   name="{{ redirect_field_name }}"
+                                   value="{{ redirect_field_value }}">
+                        {% endif %}
+
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            Iniciar sesión
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

@@ -115,6 +115,11 @@ class CobroDetailView(DetailView):
 # UD4.2d - Aplicación del Mixin de contexto a las vistas de Cliente
 # UD4.4a - Mensajes de éxito en las vistas de creación y actualización
 class ClienteCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = Cliente
     form_class = ClienteForm
     template_name = 'common/base_create_update.html'
@@ -133,6 +138,11 @@ class ClienteCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateVie
 
 
 class ClienteUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = Cliente
     form_class = ClienteForm
     template_name = 'common/base_create_update.html'
@@ -153,6 +163,11 @@ class ClienteUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateVie
 # UD4.2e - Variables de contexto para eliminar Cliente
 # UD4.2f - Comprobación de dependencias de Cliente
 class ClienteDeleteView(DeleteDependencyMixin, DeleteView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = Cliente
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('cliente_list')
@@ -165,6 +180,11 @@ class ClienteDeleteView(DeleteDependencyMixin, DeleteView):
 # UD4.2d - Aplicación del Mixin de contexto a las vistas de Factura
 # UD4.4a - Mensajes de éxito en las vistas de creación y actualización
 class FacturaCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = Factura
     form_class = FacturaForm
     template_name = 'common/base_create_update.html'
@@ -182,7 +202,12 @@ class FacturaCreateView(SuccessMessageMixin, CreateUpdateContextMixin, CreateVie
         return reverse_lazy('factura_update', kwargs={'pk': self.object.pk})
 
 
-class FacturaUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateView):
+class FacturaUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateView):    
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
     model = Factura
     form_class = FacturaForm
     template_name = 'common/base_create_update.html'
@@ -203,6 +228,11 @@ class FacturaUpdateView(SuccessMessageMixin, CreateUpdateContextMixin, UpdateVie
 # UD4.2e - Variables de contexto para eliminar Factura
 # UD4.2f - Comprobación de dependencias de Factura
 class FacturaDeleteView(DeleteDependencyMixin, DeleteView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = Factura
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('factura_list')
@@ -215,6 +245,11 @@ class FacturaDeleteView(DeleteDependencyMixin, DeleteView):
 # UD4.2d - Aplicación del Mixin de contexto a las vistas de Cobro
 # UD4.4a - Mensajes de éxito en las vistas de creación y actualización
 class CobroCreateView(SuccessMessageMixin, CobroMixin, CreateUpdateContextMixin, CreateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = Cobro
     form_class = CobroForm
     template_name = 'common/base_create_update.html'
@@ -233,6 +268,11 @@ class CobroCreateView(SuccessMessageMixin, CobroMixin, CreateUpdateContextMixin,
 
 
 class CobroUpdateView(SuccessMessageMixin, CobroMixin, CreateUpdateContextMixin, UpdateView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = Cobro
     form_class = CobroForm
     template_name = 'common/base_create_update.html'
@@ -252,6 +292,11 @@ class CobroUpdateView(SuccessMessageMixin, CobroMixin, CreateUpdateContextMixin,
 
 # UD4.2e - Variables de contexto para eliminar Cobro
 class CobroDeleteView(DeleteView):
+    # UD5.3 - Protección de la vista
+    @method_decorator(login_required)
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+    
     model = Cobro
     template_name = 'common/base_confirm_delete.html'
     success_url = reverse_lazy('cobro_list')

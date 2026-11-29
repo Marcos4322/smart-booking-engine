@@ -24,6 +24,9 @@ from django.conf.urls.static import static
 # UD3.7b - Conexión de las URLs de la aplicación Core
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # UD5.4 - URLs de autenticación de Django Allauth
+    path('account/', include('allauth.urls')),
+
     path('', include('common.urls')),
     path('core/', include('core.urls')),
     path('billing/', include('billing.urls')),

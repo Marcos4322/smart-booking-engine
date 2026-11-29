@@ -49,6 +49,11 @@ INSTALLED_APPS = [
     'crispy_bootstrap5',
     'usuarios',
     'login',
+    # UD5.4 - Django Allauth
+    'allauth',
+    'allauth.account',
+    # UD5.4 - Framework Sites de Django
+    'django.contrib.sites',
 ]
 
 MIDDLEWARE = [
@@ -57,6 +62,8 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    # UD5.4 - Middleware de Django Allauth
+    'allauth.account.middleware.AccountMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -163,4 +170,27 @@ MESSAGE_TAGS = {
 LOGIN_REDIRECT_URL = 'panel'
 
 # UD5.3 - URL a la que se redirige cuando el usuario no está autenticado.
-LOGIN_URL = 'login'
+LOGIN_URL = 'account_login'
+
+# UD5.4 - Backends de autenticación
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+    'allauth.account.auth_backends.AuthenticationBackend',
+]
+
+# UD5.4 - Identificador del sitio para Django Allauth
+SITE_ID = 1
+
+
+# UD5.5 - Configuración del envío de correos mediante Gmail
+# Fuente: https://medium.com/@travilabs/django-django-allauth-recovery-password-email-system-79be5a5721a8
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+
+EMAIL_HOST_USER = 'marcoscastillo602@gmail.com'
+EMAIL_HOST_PASSWORD = 'ptaj jpug amrc iqfc'
+
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
