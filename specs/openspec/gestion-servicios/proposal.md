@@ -22,4 +22,5 @@ BookFlow ya ofrece operaciones web para consultar y mantener servicios relaciona
 
 ## Impact
 
-Código verificado en `backend/core/models.py`, `backend/core/forms.py`, `backend/core/views.py`, `backend/core/urls.py`, `backend/bookflow/urls.py` y plantillas asociadas. Solo se producen documentos; no hay impacto de aplicación.
+- Código revisado: `backend/core/models.py`, `backend/core/forms.py`, `backend/core/views.py`, `backend/core/urls.py`, `backend/bookflow/urls.py` y plantillas `backend/templates/core/servicio_*.html` y `backend/templates/common/base_*.html`.
+- El alcance se limita a documentación del comportamiento existente. No requiere cambios de código, datos, dependencias o despliegue.

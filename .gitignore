@@ -60,3 +60,6 @@ scripts/aws-login.ps1
 .aws/
 *.pem
 *.ppk
+
+# OpenSpec - configuración y artefactos de trabajo locales
+/openspec/

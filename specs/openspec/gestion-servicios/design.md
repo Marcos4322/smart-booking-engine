@@ -1,21 +1,38 @@
 # Design
 
-## Contexto
+## Context
 
-El comportamiento se implementa en vistas genéricas autenticadas y en `ServicioForm`; véase `spec.md` para los criterios documentados.
+La aplicación ya implementa un CRUD con vistas genéricas y `ServicioForm`. El modelo relaciona servicios con profesionales mediante una relación muchos-a-muchos y las reservas referencian servicios con `PROTECT`. Véase `proposal.md` para el motivo y `specs/openspec/gestion-servicios/spec.md` para el contrato observable.
 
-## Decisiones técnicas observadas
+## Goals / Non-Goals
 
-- El modelo usa una relación muchos-a-muchos con profesionales y una relación `PROTECT` desde reservas.
-- El formulario añade la única validación de negocio explícita identificada: precio mayor que cero.
-- Listado paginado de cinco; orden por id bajo `ordering=asc|desc` y por nombre si no se activa ese selector.
-- Alta y actualización muestran mensajes de éxito y redirigen a la pantalla de actualización.
-- El borrado redirige al listado si termina correctamente y no define mensaje de éxito. La respuesta a `ProtectedError` no está comprobada.
+**Goals:**
 
-## Límites
+- Reflejar en los artefactos OpenSpec el comportamiento presente y sus límites comprobables.
+- Mantener trazabilidad entre requisitos y fuentes del proyecto.
 
-Documento descriptivo; no se proponen cambios de comportamiento, validaciones, permisos ni interfaz.
+**Non-Goals:**
 
-## Referencias
+- Diseñar validaciones o mensajes nuevos.
+- Cambiar la forma de borrar servicios protegidos ni la relación con profesionales.
+- Proponer búsquedas, permisos por rol o nuevas reglas de precio/duración.
 
-`backend/core/models.py`, `backend/core/forms.py`, `backend/core/views.py`, `backend/core/urls.py`, `backend/templates/core/servicio_list.html`, `backend/templates/core/servicio_detail.html`.
+## Decisions
+
+- **Una capacidad para el CRUD:** El modelo, formulario, rutas y plantillas corresponden a una misma conducta persistente; la propuesta crea `gestion-servicios`.
+- **Restricciones desde fuentes concretas:** El precio estrictamente positivo procede de `ServicioForm.clean_precio`; `PositiveIntegerField`, precisión decimal y estado por defecto proceden del modelo.
+- **Documentar la protección sin adivinar su respuesta HTTP:** Las reservas usan `PROTECT`, pero `ServicioDeleteView` no usa `DeleteDependencyMixin`; por eso se deja la respuesta exacta como no verificada.
+- **Separar el detalle del enlace de listado:** La ruta y plantilla de detalle existen, aunque el listado enlaza a actualización. La especificación no afirma que exista un enlace al detalle desde esa plantilla.
+
+## Risks / Trade-offs
+
+- [La eliminación de un servicio relacionado con reservas puede producir una excepción no tratada por la vista] → Se documentan la relación y la falta de respuesta HTTP verificada, sin describir una recuperación inexistente.
+- [Las validaciones estándar de ModelForm dependen del modelo y de Django] → La especificación identifica los campos fuente y no inventa textos de error para ellos.
+
+## Migration Plan
+
+No aplica: esta propuesta añade documentación. No se modifican datos, código, dependencias ni despliegue.
+
+## Open Questions
+
+Ninguna que cambie el alcance o el contrato. La respuesta exacta a `ProtectedError` permanece expresamente sin verificar.
