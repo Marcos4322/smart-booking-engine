@@ -1,25 +1,29 @@
-
-name: Hello World
-
-on: push
-
-jobs:
-  saludo:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Hello World
-        run: echo "Hello World"
-
       - name: Preparar clave SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
         run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+          set -e
 
-      - name: Ver SO del servidor
-        run: |
-          ssh -i ~/.ssh/id_ed25519 \
-            -p ${{ secrets.SSH_PORT }} \
-            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
-            "cat /etc/os-release"
+          mkdir -p ~/.ssh
+
+          if [ -z "$SSH_PRIVATE_KEY" ]; then
+            echo "ERROR: SSH_PRIVATE_KEY está vacío"
+            exit 1
+          fi
+
+          if [ -z "$SSH_HOST" ]; then
+            echo "ERROR: SSH_HOST está vacío"
+            exit 1
+          fi
+
+          if [ -z "$SSH_PORT" ]; then
+            echo "ERROR: SSH_PORT está vacío"
+            exit 1
+          fi
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+          ssh-keyscan -v -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts
