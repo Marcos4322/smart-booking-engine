@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 # UD3.4b - Importación de los modelos de facturación
-from .models import Cliente, Factura, Cobro
+from .models import Cliente, Factura, Cobro, TipoImpuesto, TramoImpuesto
 
 
 # UD3.4b - Configuración del administrador de clientes
@@ -44,3 +44,7 @@ admin.site.register(Cliente, ClienteAdmin)
 admin.site.register(Factura, FacturaAdmin)
 admin.site.register(Cobro, CobroAdmin)
 
+
+# UD6.3a - Registro de los modelos de impuestos en el Admin para visualizar y comprobar sus datos
+admin.site.register(TipoImpuesto)
+admin.site.register(TramoImpuesto)
