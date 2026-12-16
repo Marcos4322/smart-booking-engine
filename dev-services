@@ -1,0 +1,17 @@
+#!/bin/bash
+
+case "$1" in
+    start)
+        docker compose -f backend/docker-compose.yml up -d
+        ;;
+    stop)
+        docker compose -f backend/docker-compose.yml down
+        ;;
+    restart)
+        docker compose -f backend/docker-compose.yml down
+        docker compose -f backend/docker-compose.yml up -d
+        ;;
+    *)
+        exit 1
+        ;;
+esac

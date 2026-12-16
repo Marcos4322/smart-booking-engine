@@ -22,6 +22,41 @@ class Cliente(models.Model):
     def __str__(self):
         return f"{self.nombre} {self.apellidos} ({self.nif})"
 
+# UD6.3a - Modelo para almacenar los tipos de impuestos
+class TipoImpuesto(models.Model):
+    nombre = models.CharField(max_length=50, unique=True, verbose_name="Tipo de impuesto")
+
+    class Meta:
+        verbose_name = "Tipo de impuesto"
+        verbose_name_plural = "Tipos de impuestos"
+
+    def __str__(self):
+        return self.nombre
+
+
+# UD6.3a - Modelo para almacenar los tramos de cada tipo de impuesto
+class TramoImpuesto(models.Model):
+    tipo_impuesto = models.ForeignKey(
+        TipoImpuesto,
+        on_delete=models.PROTECT,
+        related_name="tramos",
+        verbose_name="Tipo de impuesto"
+    )
+    porcentaje = models.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        verbose_name="Porcentaje"
+    )
+
+    class Meta:
+        verbose_name = "Tramo de impuesto"
+        verbose_name_plural = "Tramos de impuestos"
+        unique_together = [("tipo_impuesto", "porcentaje")]
+        ordering = ["tipo_impuesto", "porcentaje"]
+
+    def __str__(self):
+        return f"{self.tipo_impuesto} - {self.porcentaje}%"
+
 
 # Representa el documento mercantil de facturación
 class Factura(models.Model):
@@ -32,6 +67,27 @@ class Factura(models.Model):
         related_name="facturas", 
         verbose_name="Cliente"
     )
+
+    # UD6.3a - Tramo de IVA aplicado a la factura (opcional)
+    tramo_iva = models.ForeignKey(
+        TramoImpuesto,
+        on_delete=models.PROTECT,
+        related_name="facturas_iva",
+        verbose_name="Tramo de IVA",
+        null=True,
+        blank=True
+    )
+
+    # UD6.3a - Tramo de IRPF aplicado a la factura (opcional)
+    tramo_irpf = models.ForeignKey(
+        TramoImpuesto,
+        on_delete=models.PROTECT,
+        related_name="facturas_irpf",
+        verbose_name="Tramo de IRPF",
+        null=True,
+        blank=True
+    )
+
     numero_factura = models.CharField(max_length=20, unique=True, verbose_name="N.º factura")
     concepto = models.TextField(verbose_name="Concepto")
     fecha = models.DateField(default=now, verbose_name="Fecha")

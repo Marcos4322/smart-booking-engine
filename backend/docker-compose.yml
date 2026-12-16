@@ -1,6 +1,6 @@
 # UD3.2h
+# UD6.2a - Configuración de PostgreSQL con Docker Compose
 
-version: '3'
 services:
   web:
     build: .
@@ -9,3 +9,15 @@ services:
       - "80:8000"
     volumes:
       - .:/code
+    depends_on:
+      - db
+
+  db:
+    image: postgres:17
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - "POSTGRES_HOST_AUTH_METHOD=trust"
+
+volumes:
+  postgres_data:
